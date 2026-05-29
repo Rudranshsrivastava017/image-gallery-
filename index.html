@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeoLens Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════ LOADING SCREEN ══════════════════ -->
+  <div id="loader">
+    <div class="loader-title">Image Gallery</div>
+    <div class="loader-bar-wrap">
+      <div class="loader-bar"></div>
+    </div>
+    <div class="loader-dots">
+      <div class="loader-dot"></div>
+      <div class="loader-dot"></div>
+      <div class="loader-dot"></div>
+    </div>
+    <div class="loader-sub">LOADING GALLERY...</div>
+  </div>
+
+  <!-- ══════════════════ CUSTOM CURSOR ══════════════════ -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ══════════════════ BACKGROUND EFFECTS ══════════════════ -->
+  <div class="stars-bg" id="starsContainer"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <!-- ══════════════════ NAVBAR ══════════════════ -->
+  <nav id="navbar">
+    <div class="nav-logo">⬡ IMAGE GALLERY</div>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#gallery" class="active">Gallery</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#stats">About</a></li>
+    </ul>
+    <button class="nav-btn">UPLOAD ＋</button>
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#hero">Home</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#categories">Categories</a>
+    <a href="#stats">About</a>
+  </div>
+
+  <!-- ══════════════════ HERO ══════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-badge">✦ CURATED VISUAL EXPERIENCE</div>
+    <h1 class="hero-title">
+      <span class="line1">CAPTURE THE</span>
+      <span class="line2">UNIVERSE</span>
+    </h1>
+    <p class="hero-sub">
+      A next-gen image gallery built with passion. Explore stunning visuals
+      across nature, space, cities, art &amp; travel.
+    </p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollToGallery()">
+        <span>▸ EXPLORE GALLERY</span>
+      </button>
+      <button class="btn-outline" onclick="openRandom()">⟳ RANDOM IMAGE</button>
+    </div>
+    <div class="hero-scroll-hint">SCROLL DOWN ↓</div>
+  </section>
+
+  <!-- ══════════════════ FILTER BAR ══════════════════ -->
+  <div class="filter-section" id="categories">
+    <button class="filter-btn active" data-cat="all">✦ ALL</button>
+    <button class="filter-btn" data-cat="nature">🌿 NATURE</button>
+    <button class="filter-btn" data-cat="city">🌆 CITY</button>
+    <button class="filter-btn" data-cat="space">🪐 SPACE</button>
+    <button class="filter-btn" data-cat="art">🎨 ART</button>
+    <button class="filter-btn" data-cat="travel">✈ TRAVEL</button>
+  </div>
+
+  <!-- ══════════════════ GALLERY ══════════════════ -->
+  <section class="gallery-section" id="gallery">
+    <div class="section-header">
+      <h2 class="section-title">FEATURED</h2>
+      <div class="section-line"></div>
+      <div class="gallery-count" id="galleryCount">18 IMAGES</div>
+    </div>
+    <!-- Cards injected by script.js -->
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </section>
+
+  <!-- ══════════════════ PAGINATION CONTROLS ══════════════════ -->
+  <div class="gallery-controls">
+    <button class="ctrl-btn" id="prevPage">
+      <span class="arrow">←</span> PREVIOUS
+    </button>
+    <div class="ctrl-dots" id="ctrlDots"></div>
+    <button class="ctrl-btn" id="nextPage">
+      NEXT <span class="arrow">→</span>
+    </button>
+  </div>
+
+  <!-- ══════════════════ STATS ══════════════════ -->
+  <section class="stats-section reveal" id="stats">
+    <div class="stat-card reveal">
+      <div class="stat-num">1.2K+</div>
+      <div class="stat-label">Photos</div>
+    </div>
+    <div class="stat-card reveal">
+      <div class="stat-num">48K</div>
+      <div class="stat-label">Views</div>
+    </div>
+    <div class="stat-card reveal">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Categories</div>
+    </div>
+    <div class="stat-card reveal">
+      <div class="stat-num">99%</div>
+      <div class="stat-label">Loved</div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ FOOTER ══════════════════ -->
+  <footer>
+    <div class="footer-logo">⬡ IMAGE GALLERY</div>
+    <div class="footer-text">© 2026 Image Gallery · All rights reserved</div>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+
+  <!-- ══════════════════ LIGHTBOX ══════════════════ -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+
+    <!-- Decorative grid overlay -->
+    <div class="lb-bg-grid"></div>
+
+    <!-- Close button (top-right, outside frame) -->
+    <button class="lb-close" id="lbClose" title="Close (Esc)">✕</button>
+
+    <!-- ── PREV ARROW (left side) ── -->
+    <button class="lb-arrow lb-arrow-prev" id="lbPrev" title="Previous (←)">&#8592;</button>
+
+    <!-- ── MAIN IMAGE + INFO ── -->
+    <div class="lb-center">
+      <div class="lb-img-frame">
+        <div class="lb-corner tl"></div>
+        <div class="lb-corner tr"></div>
+        <div class="lb-corner bl"></div>
+        <div class="lb-corner br"></div>
+        <!-- Image -->
+        <img id="lbImg" src="" alt="Gallery image" />
+        <!-- Scan-line overlay (CSS animation) -->
+      </div>
+
+      <!-- Title / subtitle -->
+      <div class="lb-info">
+        <div class="lb-title" id="lbTitle">Image Title</div>
+        <div class="lb-sub"   id="lbSub">Category · Location</div>
+      </div>
+
+      <!-- Counter + category badge -->
+      <div class="lb-meta">
+        <span class="lb-counter" id="lbCounter">1 / 18</span>
+        <span class="lb-cat-badge" id="lbCatBadge">NATURE</span>
+      </div>
+    </div>
+
+    <!-- ── NEXT ARROW (right side) ── -->
+    <button class="lb-arrow lb-arrow-next" id="lbNext" title="Next (→)">&#8594;</button>
+
+    <!-- ── THUMBNAIL STRIP ── -->
+    <div class="lb-thumb-bar">
+      <div class="lb-thumbs" id="lbThumbs"></div>
+    </div>
+
+  </div><!-- /#lightbox -->
+
+  <!-- JS loaded last -->
+  <script src="script.js"></script>
+</body>
+</html>
